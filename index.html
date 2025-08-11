@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Learning App</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f4f4f4;
+    }
+    nav {
+        display: flex;
+        background: #333;
+        color: white;
+    }
+    nav button {
+        flex: 1;
+        padding: 14px;
+        background: #333;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+    nav button:hover {
+        background: #444;
+    }
+    .tab {
+        display: none;
+        padding: 20px;
+    }
+    .active {
+        display: block;
+        background: white;
+        min-height: 80vh;
+    }
+    .quiz-container {
+        text-align: center;
+    }
+    .quiz-question {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    .quiz-answer {
+        display: none;
+        background: #eef;
+        padding: 10px;
+        margin-top: 10px;
+        border-radius: 5px;
+    }
+    button {
+        margin: 5px;
+        padding: 10px 15px;
+        background: #007BFF;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    button:hover {
+        background: #0056b3;
+    }
+    iframe {
+        width: 100%;
+        height: 80vh;
+        border: none;
+    }
+</style>
+</head>
+<body>
+
+<nav>
+    <button onclick="openTab('quiz')">Medical Quiz</button>
+    <button onclick="openTab('theory')">Theory</button>
+    <button onclick="openTab('pdf')">PDF</button>
+    <button onclick="openTab('social')">Social</button>
+</nav>
+
+<!-- Quiz Tab -->
+<div id="quiz" class="tab active">
+    <div class="quiz-container">
+        <div class="quiz-question" id="question"></div>
+        <div class="quiz-answer" id="answer"></div>
+        <button onclick="showAnswer()">Show Answer</button>
+        <button onclick="prevQuestion()">Previous</button>
+        <button onclick="nextQuestion()">Next</button>
+    </div>
+</div>
+
+<!-- Theory Tab -->
+<div id="theory" class="tab">
+    <h2>Medical Theory</h2>
+    <div id="theoryContent"></div>
+</div>
+
+<!-- PDF Tab -->
+<div id="pdf" class="tab">
+    <h2>PDF Viewer</h2>
+    <iframe src="theory.pdf"></iframe>
+</div>
+
+<!-- Social Tab -->
+<div id="social" class="tab">
+    <h2>Social</h2>
+    <p><a href="https://www.google.com" target="_blank">Visit Google</a></p>
+</div>
+
+<script>
+    // Store questions and answers
+    const quizData = [
+        {q: "What are aphthous ulcers and what conditions are they associated with?", a: "Painful, shallow oral ulcers covered by yellowish exudate. Associated with celiac disease, IBD, SLE, Behçet syndrome, and HIV."},
+        {q: "What is the most common malignancy of the oral cavity and its risk factors?", a: "Squamous cell carcinoma. Risks: tobacco, alcohol, HPV-16. Appears as a nonhealing ulcer with irregular borders."},
+        {q: "What is sialolithiasis and how does it present?", a: "Stone formation in major salivary gland ducts. Presents as recurrent pre-/periprandial pain and swelling in the gland."}
+        // Add rest of your Q&A here...
+    ];
+
+    let currentIndex = 0;
+
+    function loadQuestion() {
+        document.getElementById("question").innerText = quizData[currentIndex].q;
+        document.getElementById("answer").style.display = "none";
+        document.getElementById("answer").innerText = quizData[currentIndex].a;
+    }
+
+    function showAnswer() {
+        document.getElementById("answer").style.display = "block";
+    }
+
+    function nextQuestion() {
+        currentIndex = (currentIndex + 1) % quizData.length;
+        loadQuestion();
+    }
+
+    function prevQuestion() {
+        currentIndex = (currentIndex - 1 + quizData.length) % quizData.length;
+        loadQuestion();
+    }
+
+    function openTab(tabId) {
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    // Load Theory
+    function loadTheory() {
+        let content = "";
+        quizData.forEach(item => {
+            content += `<p><b>Q:</b> ${item.q}<br><b>A:</b> ${item.a}</p>`;
+        });
+        document.getElementById("theoryContent").innerHTML = content;
+    }
+
+    loadQuestion();
+    loadTheory();
+</script>
+
+</body>
+</html>
